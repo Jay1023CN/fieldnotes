@@ -2,6 +2,10 @@
 
 A collection of design studies, software experiments and fiction produced with OpenAI Codex.
 
+## [Turnbloom](turnbloom/)
+
+[Play twelve puzzles in your browser](https://htmlpreview.github.io/?https://github.com/Jay1023CN/fieldnotes/blob/main/turnbloom/index.html). Rotate a flower to move every moth on its petals. In the tenth garden one turn can carry all three.
+
 ## [Type Gauge · 搪瓷站牌排字尺](gauge/)
 
 [Fit a station code onto an enamel sign](gauge/). Thirty-seven hand-drawn SVG glyphs show why one extra digit can cost 7 mm. The offline tool measures the slots and the gaps separately.
