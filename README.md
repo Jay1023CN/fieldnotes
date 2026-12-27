@@ -1,6 +1,10 @@
 # Jay Fieldnotes
 
-A collection of independently produced case studies in design and software. Built with OpenAI Codex.
+A collection of design studies, software experiments and fiction produced with OpenAI Codex.
+
+## [Nur ganz kurz …](stack/)
+
+A four-card desk accessory shows your team when to hold the next question and helps you find your place again. [See the product mock-up and an example in German and English](stack/).
 
 ## Backend experiments
 
@@ -16,3 +20,7 @@ How a moved order in a CSV became a visual identifier, a stationery set and a pr
 [![RowDelta stationery and identity](rowdelta/kit.jpg)](rowdelta/)
 
 自有产品的设计案例。演示数据与三维样机均用于说明设计过程。
+
+## Fiction
+
+[The Wrong End of the Horse](https://writris.com/author/fictions/the-wrong-end-of-the-horse) is a complete mystery in thirteen chapters. A photograph of a seaside theatre company takes eighty-eight seconds to make. Three people appear in it twice. Before the camera reaches the far end of the stage, a man is struck down backstage. The text and cover are AI-generated.
