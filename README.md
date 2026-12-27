@@ -2,6 +2,10 @@
 
 A collection of design studies, software experiments and fiction produced with OpenAI Codex.
 
+## [Yuzu · 金柑凝乳挞](yuzu/)
+
+One tray, two box sizes. [Try the offline ordering demo](yuzu/) and see what happens when a box swap comes up one tart short. The original order stays intact.
+
 ## [Nur ganz kurz …](stack/)
 
 A four-card desk accessory shows your team when to hold the next question and helps you find your place again. [See the product mock-up and an example in German and English](stack/).
