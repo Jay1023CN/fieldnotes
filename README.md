@@ -2,6 +2,10 @@
 
 A collection of design studies, software experiments and fiction produced with OpenAI Codex.
 
+## [Type Gauge · 搪瓷站牌排字尺](gauge/)
+
+[Fit a station code onto an enamel sign](gauge/). Thirty-seven hand-drawn SVG glyphs show why one extra digit can cost 7 mm. The offline tool measures the slots and the gaps separately.
+
 ## [Yuzu · 金柑凝乳挞](yuzu/)
 
 One tray, two box sizes. [Try the offline ordering demo](yuzu/) and see what happens when a box swap comes up one tart short. The original order stays intact.

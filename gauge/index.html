@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>字槽 · 搪瓷站牌排字尺</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e45;--sub:#465966;--line:#bfc9cb;--alert:#a2361e;--safe:#136446;--paper:#f5f8f9;--mono:"SFMono-Regular",Menlo,Consolas,monospace;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;scrollbar-color:var(--sub) var(--paper)}
+body,h1,p,figure,fieldset,legend{margin:0;padding:0;border:none}
+::selection{background:#ffdb8d;color:var(--ink)}
+main{width:min(920px,100% - 72px);margin:auto;padding:clamp(18px,4.2vh,58px) 0 40px}
+header,.readout,.baseline,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{margin-bottom:23px}
+h1{font-size:clamp(22px,3.7vw,32px);font-weight:740;letter-spacing:.02em;display:flex;gap:13px;align-items:center}
+h1 svg{width:1.45em;height:1.45em}
+header span{font:600 13px var(--mono);letter-spacing:.08em}
+figure{background:#dfe7e9;border-block:1px solid var(--line);display:grid;place-items:center}
+#proof{width:100%;display:block}
+.readout{padding:17px 0 19px;border-bottom:1px solid var(--line);gap:8px}
+#status{font-size:clamp(19px,2.6vw,25px);font-weight:720;color:var(--safe)}
+#status.bad{color:var(--alert)}
+#math{font:15px/1.6 var(--mono);color:var(--sub)}
+.panel{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:clamp(16px,3vw,36px);padding:22px 0 30px}
+fieldset,.keys{min-width:0}
+legend,.baseline label{font-weight:650;margin-bottom:9px}
+button,input{font:inherit;border:1px solid #839098;border-radius:4px;background:transparent;color:var(--ink);height:48px;touch-action:manipulation}
+input{font:600 20px var(--mono);width:100%;padding:0 11px;caret-color:var(--alert);background:#ffffff;text-transform:uppercase}
+input[aria-invalid=true]{border-color:var(--alert)}
+button{cursor:pointer;min-width:44px;font-weight:570}
+button:hover{background:#e6e8e3}
+:focus-visible{outline:3px solid #9a422b;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.options{display:flex;gap:5px}
+.options button{flex:1;min-width:0;padding:0 3px;font:600 18px var(--mono)}
+.baseline button{border:0;text-decoration:underline;text-underline-offset:4px;height:31px;color:#284e6c;font-size:14px;margin:-8px 0 4px}
+small{display:block;font-size:14px;color:var(--sub);margin-top:7px}
+footer{border-top:1px solid var(--line);align-items:flex-start;padding-top:15px;color:var(--sub);font-size:14px;line-height:1.7}
+footer strong{color:var(--ink);white-space:nowrap}
+footer p{max-width:70ch;text-wrap:pretty}
+@media(max-width:730px){
+main{width:calc(100% - 36px);padding-top:20px}
+header{margin-bottom:18px}
+header span{font-size:11px}
+.panel{grid-template-columns:1fr 1fr;gap:17px 24px;padding:16px 0 22px}
+.keys{grid-column:1/-1}
+.readout,footer{align-items:start;flex-direction:column;gap:3px}
+.readout{padding:12px 0}
+#math{font-size:14px}
+#proof{margin:8px 0 3px}
+}
+@media(max-width:425px){header span{display:none}.panel{gap:14px}.options button{font-size:16px}#math{font-size:13px}legend,.baseline label{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="#132e45" stroke-width="2.4"><path d="M3 10H33V27H3zM8 10v6m5-6v3m5-3v6m5-6v3m5-3v6M13 22h10"/><path stroke="#ac3b1d" d="M18 1v6M18 30v6"/></svg>搪瓷站牌排字尺</h1><span>字槽 / TYPE GAUGE</span></header>
+<figure><svg id="proof" role="img" aria-label="搪瓷站牌和两侧版心线" viewBox="0 0 108 36"></svg></figure>
+<div class="readout" role="status" aria-live="polite" aria-atomic="true"><span id="status"></span><span id="math"></span></div>
+<div class="panel">
+<div class="keys"><div class="baseline"><label for="sample">站牌编号</label><button id="reset">还原示例</button></div>
+<input id="sample" value="WEST/0246" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="hint" dir="ltr">
+<small id="hint">支持 A–Z、0–9 和 /，小写自动转大写</small></div>
+<fieldset><legend>牌宽（毫米）</legend><div id="plate" class="options"><button aria-pressed="true">72</button><button aria-pressed="false">96</button></div><small id="limits"></small></fieldset>
+<fieldset><legend>字距（毫米）</legend><div id="space" class="options"><button aria-pressed="false">0</button><button aria-pressed="true">1</button><button aria-pressed="false">2</button></div><small id="count"></small></fieldset>
+</div>
+<footer><strong>量的是字槽</strong><p>每侧各留 6 毫米。I 和 1 占 3 毫米，M 和 W 占 8 毫米，斜杠占 2 毫米，其余各占 6 毫米。字距只算在相邻两字之间。图面按屏宽缩放，实测请看读数。</p></footer>
+</main>
+<script>
+const glyph = {
+ A:'M0 10 3 0 6 10M1.2 6.5H4.8', B:'M0 5H3.6C6.6 5 6.6 0 3.6 0H0V10H3.8C6.7 10 6.7 5 3.8 5',
+ C:'M6 2.5Q6 0 3 0T0 3V7Q0 10 3 10T6 7.5', D:'M0 0H2.2Q6 0 6 3.5V6.5Q6 10 2.2 10H0Z',
+ E:'M6 0H0V10H6M0 5H4.7', F:'M6 0H0V10M0 5H4.7', G:'M6 2.5Q6 0 3 0T0 3V7Q0 10 3 10T6 7V5.6H3.4',
+ H:'M0 0V10M6 0V10M0 5H6',I:'M1.5 0V10',J:'M6 0V7Q6 10 3 10T0 7',K:'M0 0V10M6 0 0 5.8M2.4 3.6 6 10',
+ L:'M0 0V10H6', M:'M0 10V0L3 6.1 6 0V10',N:'M0 10V0L6 10V0', O:'M0 3Q0 0 3 0T6 3V7Q6 10 3 10T0 7Z',
+ P:'M0 10V0H3.2Q6 0 6 2.6T3.2 5.2H0',Q:'M0 3Q0 0 3 0T6 3V7Q6 10 3 10T0 7ZM3.6 7 6 10',
+ R:'M0 10V0H3.2Q6 0 6 2.6T3.2 5.2H0M3 5.2 6 10',S:'M5.85 2.2Q5.55 0 3 0T.15 2.3C.15 5.6 5.85 4.2 5.85 7.5Q5.85 10 3 10T0 7.6',
+ T:'M0 0H6M3 0V10',U:'M0 0V7Q0 10 3 10T6 7V0',V:'M0 0 3 10 6 0',W:'M0 0 1.5 10 3 4 4.5 10 6 0',
+ X:'M0 0 6 10M6 0 0 10',Y:'M0 0 3 5 6 0M3 5V10',Z:'M0 0H6L0 10H6',
+ 0:'M0 3Q0 0 3 0T6 3V7Q6 10 3 10T0 7ZM.6 8.4 5.4 1.6',1:'M.52 2 2.28 0V10',
+ 2:'M0 2.6Q0 0 3 0T6 2.6C6 5 1.2 6.5 0 10H6',3:'M0 0H6L2.6 4.3H3.4Q6 4.3 6 7.1T3 10Q.5 10 0 8',
+ 4:'M4.6 10V0L0 6.8H6',5:'M6 0H.6L.3 4.8Q1.6 4 3 4Q6 4 6 7T3 10Q.6 10 0 8.1',
+ 6:'M5.7 1.3Q5 0 3 0Q0 0 0 5.6V7Q0 10 3 10T6 7T3 4Q0 4 0 7',7:'M0 0H6L1.6 10',
+ 8:'M3 5C-.6 5-.6 0 3 0S6.6 5 3 5C-1 5-1 10 3 10S7 5 3 5Z',
+ 9:'M.3 8.7Q1 10 3 10Q6 10 6 4.4V3Q6 0 3 0T0 3T3 6Q6 6 6 3','/':'M.45 10 1.55 0'
+};
+function measure(raw,plate,space){
+ const limit=plate-12;
+ const valid=raw.length<=42&&/^[a-zA-Z0-9/]+$/.test(raw);
+ const chars=valid?[...raw.toUpperCase()]:[];
+ const widths=chars.map(c=>c==='/'?2:'I1'.includes(c)?3:'MW'.includes(c)?8:6);
+ const body=widths.reduce((a,b)=>a+b,0),gaps=Math.max(0,chars.length-1),used=body+gaps*space;
+ return {valid,chars,widths,body,gaps,space,used,plate,limit,left:limit-used};
+}
+function diagram(state){
+ const {plate,limit,used,space,chars,widths,left}=state;
+ const start=(108-plate)/2,x=start+6,y=108-x,red=left<0;
+ let cursor=54-used/2;
+ let marks='',type='',ticks='';
+ for(let j=0;j<=limit;j++)ticks+='M'+(x+j)+' 29.8v'+(j%10===0?1.6:j%5===0?1.1:.55);
+ for(const [i,c] of chars.entries()){
+   const w=widths[i];
+   const stroke=w===2 ? .72 : w===3 ? 1 : 1.05;
+   const scale=w>3?' translate(.72 0) scale('+((w-1.44)/6)+' 1)':'';
+   type+='<path transform="translate('+cursor+' 12.6)'+scale+'" stroke-width="'+stroke+'" d="'+glyph[c]+'"/>';
+   marks+='M'+cursor+' 24.5v.8h'+w+'v-.8';
+   cursor+=w+space;
+ }
+ const screws=[start+3,105-start].map((cx,i)=>'<g transform="translate('+cx+' 17.6) rotate('+(i?39:-26)+')"><circle r="1.14" fill="#0d2538"/><circle cy="-.14" r=".92" fill="url(#metal)"/><path d="M-.64 -.14h1.28" stroke="#364555" stroke-width=".26"/></g>').join('');
+ const plateBox='x="'+start+'" width="'+plate+'" height="22" rx="2.15"';
+ return '<defs><linearGradient id="enamel" x2=".22" y2="1"><stop stop-color="#244d68"/><stop offset=".42" stop-color="#12344f"/><stop offset="1" stop-color="#0d2842"/></linearGradient><linearGradient id="metal" x2=".16" y2="1"><stop stop-color="#f7f2dc"/><stop offset=".57" stop-color="#c2c3b7"/><stop offset="1" stop-color="#6c7778"/></linearGradient><clipPath id="edge"><rect '+plateBox+' y="6.6"/></clipPath><pattern id="paper" x="'+x+'" y="4.8" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5V0H5" fill="none" stroke="#264e67" stroke-width=".14" opacity=".20"/></pattern></defs><rect width="108" height="36" fill="url(#paper)"/>'+
+ '<rect '+plateBox+' y="7.3" fill="#0c2034"/><rect '+plateBox+' y="6.6" fill="url(#enamel)"/>'+
+ '<rect x="'+(start+1.12)+'" y="7.72" width="'+(plate-2.24)+'" height="19.76" rx="1.35" stroke="#e7e3cb" stroke-width=".36" fill="none"/>'+
+ '<g clip-path="url(#edge)"><path d="M'+start+' 6.6h'+plate+'l-10 4.2H'+start+'Z" fill="white" opacity=".04"/>'+
+ '<g fill="none" stroke="'+(red?'#ffd1aa':'#fff4d4')+'" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">'+type+'</g><path d="'+marks+'" stroke="#a3bac2" stroke-width=".14" fill="none"/>'+screws+'</g>'+
+ '<g fill="none" stroke="#29475e" stroke-width=".18"><path d="M'+x+' 29.8H'+y+ticks+'M'+x+' 4.5H'+y+'M'+(x+1)+' 4l-1 .5 1 .5M'+(y-1)+' 4l1 .5-1 .5"/></g>'+
+ '<path d="M'+x+' 3v27M'+y+' 3v27" stroke="'+(red?'#d83b18':'#da6d36')+'" stroke-width=".21" stroke-dasharray=".7 .51"/>'+
+ '<g font-family="monospace" font-size="2.3" font-weight="600" text-anchor="middle" fill="#132e45"><text x="54" y="3.45">'+limit+' mm</text><text x="'+x+'" y="34.35">0</text><text x="'+y+'" y="34.35">'+limit+'</text></g>';
+}
+const get=id=>document.getElementById(id);
+const sample=get('sample');
+const value=name=>Number(get(name).querySelector('[aria-pressed="true"]').textContent);
+function display(){
+ const s=measure(sample.value,value('plate'),value('space'));
+ const {valid,chars,body,gaps,space,used,plate,limit,left}=s;
+ const msg=sample.value.length>42?'请缩到 42 个字符以内':!valid?(sample.value?'请改用字母、数字或 /':'请输入站牌编号'):left<0?'超出 '+(-left)+' 毫米':left?'还余 '+left+' 毫米':'刚好排满';
+ get('proof').innerHTML=diagram(s);
+ get('proof').setAttribute('aria-label',plate+' 毫米站牌，版心 '+limit+' 毫米。'+chars.join(' ')+'。'+msg);
+ get('status').textContent=msg;
+ get('status').classList.toggle('bad',!valid||left<0);
+ get('math').textContent=valid?body+' + '+gaps+' × '+space+' = '+used+' mm':'等待有效编号';
+ get('limits').textContent='版心宽 '+limit+' 毫米';
+ get('count').textContent=valid?chars.length+' 个字，'+gaps+' 道间隙':'暂未排字';
+ sample.setAttribute('aria-invalid',String(!valid));
+}
+function select(group,choice){
+ for(const b of group.children)b.setAttribute('aria-pressed',String(Number(b.textContent)===choice));
+}
+for(const b of document.querySelectorAll('.options button')){
+ b.addEventListener('click',()=>{select(b.parentElement,Number(b.textContent));display()});
+}
+sample.addEventListener('input',display);
+get('reset').addEventListener('click',()=>{
+ sample.value=sample.defaultValue;
+ select(get('plate'),72);
+ select(get('space'),1);
+ display();
+ sample.focus();
+ sample.select();
+});
+display();
+</script>
+</body>
+</html>
