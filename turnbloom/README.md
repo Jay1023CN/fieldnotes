@@ -2,6 +2,10 @@
 
 [Play the twelve-garden edition](https://htmlpreview.github.io/?https://github.com/Jay1023CN/fieldnotes/blob/main/turnbloom/index.html) · [Single HTML file](https://raw.githubusercontent.com/Jay1023CN/fieldnotes/main/turnbloom/index.html)
 
+[Play with picture controls](https://htmlpreview.github.io/?https://github.com/Jay1023CN/fieldnotes/blob/main/turnbloom/symbols.html) · [Standalone file](symbols.html)
+
+The picture edition uses the same twelve gardens. Tap the hand for a visual guide. The grid opens a set of miniature boards. On a short landscape screen the controls move to the sides so the garden can fill the available height. The labels remain available to screen readers.
+
 A moth has landed on a flower. Tap the centre and the whole flower turns a quarter turn. At a shared tip the moth can change flowers. Can you get all three moths to their lights on the same turn?
 
 - Start in the first garden. Watch the curl at the centre of each flower to see which way it will turn.
